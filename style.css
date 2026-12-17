@@ -18,7 +18,7 @@
   --bg: #fafaf8;
   --text: #1a1a1a;
   --muted: #6b6b6b;
-  --accent: #2f7a35;       /* links, cursor, prompt */
+  --accent: #2f7a35;       /* links */
   --rule: #e4e4e0;
   --font: Menlo, "DejaVu Sans Mono Web", monospace;
   --font-heading: var(--font);
@@ -72,22 +72,7 @@ main,
 .site-header { padding: 5rem 0 4rem; }
 .site-header h1 { font-size: 2.25rem; }
 
-/* Blinking cursor after the name. Delete this block to remove it. */
-.site-header h1::after {
-  content: "";
-  display: inline-block;
-  width: 0.5em;
-  height: 1em;
-  margin-left: 0.15em;
-  vertical-align: -0.15em;
-  background: var(--accent);
-  animation: blink 1.2s steps(1) infinite;
-}
-@keyframes blink { 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  .site-header h1::after { animation: none; }
-}
-
+.tagline { margin: 0.5rem 0 1rem; color: var(--muted); }
 .contact { margin-top: 1rem; display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: var(--align); }
 
 /* Projects */
@@ -98,7 +83,6 @@ main,
 .project:first-child { padding-top: 0; }
 
 .project h2 { font-size: 1.6rem; }
-.project h2::before { content: "> "; color: var(--accent); }
 .meta { margin: 0.25rem 0 1.25rem; color: var(--muted); font-size: 0.9rem; }
 
 /* Media: the first item is large, the rest sit in a row under it. */
@@ -131,6 +115,13 @@ main,
 .description p { margin: 0 0 0.9rem; }
 
 .links { display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: var(--align); margin: 0.5rem 0 0; }
+
+/* Publications */
+.publications { padding-top: var(--project-space); scroll-margin-top: 2rem; }
+.publications h2 { font-size: 1.6rem; }
+.publication { max-width: 40rem; margin: 1.25rem auto 0; text-wrap: balance; }
+.publication .paper { margin: 0; }
+.publication .meta { margin: 0.4rem 0 0; }
 
 /* Footer */
 .site-footer {
