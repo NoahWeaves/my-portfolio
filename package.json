@@ -2,6 +2,6 @@
   "name": "my-portfolio",
   "private": true,
   "scripts": {
-    "build": "rm -rf dist && mkdir dist && cp -r index.html style.css fonts media dist/"
+    "build": "rm -rf dist && mkdir dist && cp -r style.css fonts media dist/ && sed -E \"s#(src|href)=\\\"(style\\.css|media/[^\\\"]+)\\\"#\\1=\\\"\\2?v=$(date +%s)\\\"#g\" index.html > dist/index.html"
   }
 }
