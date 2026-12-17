@@ -1,0 +1,140 @@
+/* Macs show Menlo, the Mac terminal font, which is already installed there.
+   Everyone else gets DejaVu Sans Mono from fonts/, which looks almost the same. */
+@font-face {
+  font-family: "DejaVu Sans Mono Web";
+  src: url("fonts/DejaVuSansMono.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DejaVu Sans Mono Web";
+  src: url("fonts/DejaVuSansMono-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Change these first: they set the look of the whole page. */
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+  --accent: #2f7a35;       /* links, cursor, prompt */
+  --rule: #e4e4e0;
+  --font: Menlo, "DejaVu Sans Mono Web", monospace;
+  --font-heading: var(--font);
+  --align: center;         /* center or left */
+  --width: 52rem;          /* column width */
+  --gap: 0.75rem;          /* space between media items */
+  --radius: 4px;           /* corner rounding on media */
+  --project-space: 6rem;   /* space between projects */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --text: #e8e8e6;
+    --muted: #9a9a96;
+    --accent: #7fd17f;
+    --rule: #2a2a2a;
+  }
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 0 1.25rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 0.9375rem/1.7 var(--font);
+  text-align: var(--align);
+}
+
+/* Links read as [live] [code]. */
+a { color: var(--accent); text-decoration: none; }
+a::before { content: "["; }
+a::after { content: "]"; }
+a:hover, a:focus-visible { background: var(--accent); color: var(--bg); }
+
+h1, h2 { font-family: var(--font-heading); line-height: 1.2; margin: 0; }
+
+/* Header */
+.site-header,
+main,
+.site-footer {
+  max-width: var(--width);
+  margin: 0 auto;
+}
+
+.site-header { padding: 5rem 0 4rem; }
+.site-header h1 { font-size: 2.25rem; }
+
+/* Blinking cursor after the name. Delete this block to remove it. */
+.site-header h1::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 0.15em;
+  vertical-align: -0.15em;
+  background: var(--accent);
+  animation: blink 1.2s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .site-header h1::after { animation: none; }
+}
+
+.contact { margin-top: 1rem; display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: var(--align); }
+
+/* Projects */
+.project {
+  padding-top: var(--project-space);
+  scroll-margin-top: 2rem;
+}
+.project:first-child { padding-top: 0; }
+
+.project h2 { font-size: 1.6rem; }
+.project h2::before { content: "> "; color: var(--accent); }
+.meta { margin: 0.25rem 0 1.25rem; color: var(--muted); font-size: 0.9rem; }
+
+/* Media: the first item is large, the rest sit in a row under it. */
+.media {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--gap);
+}
+.media > * { flex: 1 1 0; min-width: 0; }
+.media > :first-child { flex-basis: 100%; }
+
+.media img,
+.media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--rule);
+}
+
+/* Line drawings sit straight on the page, with no frame. */
+.media .drawing { border: 0; background: none; }
+
+.media figure { margin: 0; }
+.media figcaption { margin-top: 0.4rem; color: var(--muted); font-size: 0.85rem; }
+
+.description { margin: 1.25rem auto 0; max-width: 40rem; text-wrap: pretty; }
+.description p { margin: 0 0 0.9rem; }
+
+.links { display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: var(--align); margin: 0.5rem 0 0; }
+
+/* Footer */
+.site-footer {
+  padding: 6rem 0 3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}

@@ -1,13 +1,105 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noah Weaver</title>
+  <meta name="description" content="Selected work by Noah Weaver.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1>Noah Weaver</h1>
+  <nav class="contact">
+    <a href="https://github.com/NoahWeaves">GitHub</a>
+    <a href="mailto:noahgweaver@gmail.com">Email</a>
+  </nav>
+</header>
+
+<main>
+
+<!--
+  HOW TO ADD A PROJECT
+  Copy one <article class="project"> ... </article> block and edit it.
+  Put its pictures and videos in media/<project-name>/.
+
+  Media, inside <div class="media">:
+    picture:              <img src="media/x/shot.png" alt="what it shows">
+    looping clip:         <video src="media/x/clip.mp4" autoplay muted loop playsinline></video>
+    video with controls:  <video src="media/x/demo.mp4" controls preload="metadata" poster="media/x/poster.png"></video>
+    a caption under one:  <figure><img src="..." alt=""><figcaption>Caption</figcaption></figure>
+
+  The first item in .media is shown large and the rest form a row beneath it.
+  Delete .meta or .links if you don't need them.
+  Order on the page = order in this file.
+-->
+
+<article class="project" id="woven">
+  <h2>Woven</h2>
+  <p class="meta">2026 · Go, ConnectRPC, Postgres</p>
+  <div class="media">
+    <img class="drawing" src="media/woven/nine.svg" alt="Nine points on a ring, joined by a faint loop for every possible group, with four loops drawn bright">
+  </div>
+  <div class="description">
+    <p>A messaging network where every member can read every message. You choose who a message is for, but everyone can read it.</p>
+  </div>
+</article>
+
+<article class="project" id="hexduel">
+  <h2>Hexduel</h2>
+  <p class="meta">2026 · JavaScript, socket.io</p>
+  <div class="media">
+    <img src="media/hexduel/board.png" alt="Hexduel board mid-game">
+  </div>
+  <div class="description">
+    <p>A two-player combat game on a hex board. Each turn, both players pick a move and an action in secret. Then the picks are revealed and resolved together.</p>
+  </div>
+</article>
+
+<article class="project" id="the-rift">
+  <h2>The Rift</h2>
+  <p class="meta">2026 · JavaScript</p>
+  <div class="media">
+    <img src="media/the-rift/arena.jpg" alt="An arena map with character tokens on a hex grid">
+    <img src="media/the-rift/desert.jpg" alt="A desert scene built from hex tiles">
+  </div>
+  <div class="description">
+    <p>A virtual tabletop for role-playing games. It has a shared board, character sheets and combat cards.</p>
+  </div>
+</article>
+
+<article class="project" id="crec">
+  <h2>crec</h2>
+  <p class="meta">2026 · C, PortAudio, whisper.cpp</p>
+  <div class="media">
+    <img src="media/crec/cwave.png" alt="cwave drawing a sawtooth wave and its spectrum in the terminal">
+  </div>
+  <div class="description">
+    <p>Command-line audio tools written in C. They record and play audio, draw waveforms, fix clipping and transcribe lyrics.</p>
+  </div>
+</article>
+
+<article class="project" id="paper-season">
+  <h2>Paper Season</h2>
+  <p class="meta">2026 · Python, GitHub Actions</p>
+  <div class="media">
+    <img src="media/paper-season/timeline.png" alt="Timeline of conference deadlines, six months either side of today">
+  </div>
+  <div class="description">
+    <p>A timeline of deadlines and dates for computer science conferences.</p>
+  </div>
+  <p class="links">
+    <a href="https://noahweaves.github.io/paper-season/">Live</a>
+    <a href="https://github.com/NoahWeaves/paper-season">Code</a>
+  </p>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Noah Weaver</p>
+</footer>
+
+</body>
 </html>
