@@ -1,0 +1,7 @@
+{
+  "name": "my-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "rm -rf dist && mkdir dist && cp -r index.html style.css fonts media dist/"
+  }
+}
